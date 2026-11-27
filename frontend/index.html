@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 16px; background: #f4f5f7; color: #1d2330; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2456c7; color: #fff; cursor: pointer; }
+  nav button { background: #dde2ec; color: #1d2330; }
+  nav button.ativa { background: #2456c7; color: #fff; }
+  section { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  section[hidden] { display: none; }
+  form { background: #fff; padding: 16px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+  h3 { margin: 0; } small { color: #667; word-break: break-all; }
+  label { display: flex; flex-direction: column; font-size: 14px; gap: 2px; }
+  input, select { padding: 7px; border: 1px solid #bbc; border-radius: 5px; }
+  pre { background: #1d2330; color: #d8e0f0; padding: 16px; border-radius: 8px; white-space: pre-wrap; word-break: break-word; }
+</style>
+</head>
+<body>
+<h1>Sistema de Academia</h1>
+<nav><button type="button" data-aba="0">Alunos e matrículas</button><button type="button" data-aba="1">Funcionários</button><button type="button" data-aba="2">Pagamentos</button><button type="button" data-aba="3">Acesso e ocupação</button><button type="button" data-aba="4">Treinos</button><button type="button" data-aba="5">Atividades</button></nav>
+<section id="aba0" hidden><form data-metodo="POST" data-url="/api/alunos/alunos"><h3>Matricular aluno</h3><small>Java · POST /api/alunos/alunos</small><label>Nome<input name="nome" type="text" required></label><label>CPF (11 dígitos)<input name="cpf" type="text" required></label><label>Plano<select name="plano"><option>BASICO</option><option>PREMIUM</option></select></label><button>Matricular</button></form>
+<form data-metodo="GET" data-url="/api/alunos/alunos"><h3>Listar alunos</h3><small>Java · GET /api/alunos/alunos</small><button>Listar</button></form>
+<form data-metodo="GET" data-url="/api/alunos/alunos/{id}"><h3>Buscar aluno</h3><small>Java · GET /api/alunos/alunos/{id}</small><label>ID do aluno<input name="id" type="number" min="1" required></label><button>Buscar</button></form>
+<form data-metodo="PATCH" data-url="/api/alunos/alunos/{id}/status"><h3>Alterar matrícula</h3><small>Java · PATCH /api/alunos/alunos/{id}/status</small><label>ID do aluno<input name="id" type="number" min="1" required></label><label>Status<select name="status"><option>ATIVA</option><option>CANCELADA</option></select></label><button>Alterar</button></form>
+</section><section id="aba1" hidden><form data-metodo="POST" data-url="/api/funcionarios/funcionarios"><h3>Cadastrar funcionário</h3><small>Java · POST /api/funcionarios/funcionarios</small><label>Nome<input name="nome" type="text" required></label><label>Cargo<select name="cargo"><option>INSTRUTOR</option><option>RECEPCIONISTA</option><option>GERENTE</option></select></label><button>Cadastrar</button></form>
+<form data-metodo="GET" data-url="/api/funcionarios/funcionarios"><h3>Listar funcionários</h3><small>Java · GET /api/funcionarios/funcionarios</small><button>Listar</button></form>
+<form data-metodo="GET" data-url="/api/funcionarios/funcionarios/{id}/agenda"><h3>Agenda do instrutor</h3><small>Java → Python · GET /api/funcionarios/funcionarios/{id}/agenda</small><label>ID do instrutor<input name="id" type="number" min="1" required></label><button>Ver agenda</button></form>
+</section><section id="aba2" hidden><form data-metodo="POST" data-url="/api/pagamentos/pagamentos"><h3>Pagar mensalidade do mês</h3><small>JavaScript → Java · POST /api/pagamentos/pagamentos</small><label>ID do aluno<input name="alunoId" type="number" min="1" required></label><button>Pagar</button></form>
+<form data-metodo="GET" data-url="/api/pagamentos/pagamentos"><h3>Histórico</h3><small>JavaScript · GET /api/pagamentos/pagamentos</small><label>ID do aluno<input name="alunoId" type="number" min="1" required></label><button>Consultar</button></form>
+<form data-metodo="GET" data-url="/api/pagamentos/pagamentos/situacao/{alunoId}"><h3>Situação</h3><small>JavaScript → Java · GET /api/pagamentos/pagamentos/situacao/{alunoId}</small><label>ID do aluno<input name="alunoId" type="number" min="1" required></label><button>Verificar</button></form>
+</section><section id="aba3" hidden><form data-metodo="POST" data-url="/api/acesso/acessos/entrada"><h3>Entrada na catraca</h3><small>Python → Java e JavaScript · POST /api/acesso/acessos/entrada</small><label>ID do aluno<input name="alunoId" type="number" min="1" required></label><button>Registrar entrada</button></form>
+<form data-metodo="POST" data-url="/api/acesso/acessos/saida"><h3>Saída</h3><small>Python · POST /api/acesso/acessos/saida</small><label>ID do aluno<input name="alunoId" type="number" min="1" required></label><button>Registrar saída</button></form>
+<form data-metodo="GET" data-url="/api/acesso/ocupacao"><h3>Ocupação atual</h3><small>Python · GET /api/acesso/ocupacao</small><button>Consultar</button></form>
+</section><section id="aba4" hidden><form data-metodo="POST" data-url="/api/treinos/treinos"><h3>Criar treino</h3><small>JavaScript → Java · POST /api/treinos/treinos</small><label>ID do aluno<input name="alunoId" type="number" min="1" required></label><label>ID do instrutor<input name="instrutorId" type="number" min="1" required></label><label>Objetivo<input name="objetivo" type="text" required></label><label>Exercícios<input name="exercicios" type="text" required></label><button>Criar</button></form>
+<form data-metodo="GET" data-url="/api/treinos/treinos"><h3>Treinos do aluno</h3><small>JavaScript · GET /api/treinos/treinos</small><label>ID do aluno<input name="alunoId" type="number" min="1" required></label><button>Consultar</button></form>
+</section><section id="aba5" hidden><form data-metodo="POST" data-url="/api/atividades/atividades"><h3>Criar aula</h3><small>Python → Java · POST /api/atividades/atividades</small><label>Nome da aula<input name="nome" type="text" required></label><label>Horário<input name="horario" type="text" required></label><label>ID do instrutor<input name="instrutorId" type="number" min="1" required></label><label>Vagas<input name="vagas" type="number" min="1" required></label><button>Criar</button></form>
+<form data-metodo="GET" data-url="/api/atividades/atividades"><h3>Listar aulas</h3><small>Python · GET /api/atividades/atividades</small><button>Listar</button></form>
+<form data-metodo="POST" data-url="/api/atividades/atividades/{id}/inscricoes"><h3>Inscrever aluno</h3><small>Python → Java · POST /api/atividades/atividades/{id}/inscricoes</small><label>ID da aula<input name="id" type="number" min="1" required></label><label>ID do aluno<input name="alunoId" type="number" min="1" required></label><button>Inscrever</button></form>
+</section>
+<h3>Resposta</h3>
+<pre id="saida" aria-live="polite">Nenhuma chamada ainda.</pre>
+<script>
+const abas = document.querySelectorAll('nav button');
+function abrir(i) {
+  abas.forEach((b, j) => {
+    b.classList.toggle('ativa', i === j);
+    document.getElementById('aba' + j).hidden = i !== j;
+  });
+}
+abas.forEach((b, i) => b.addEventListener('click', () => abrir(i)));
+abrir(0);
+
+const numericos = ['alunoId', 'instrutorId', 'vagas'];
+document.querySelectorAll('form').forEach((form) => form.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  const metodo = form.dataset.metodo;
+  const dados = Object.fromEntries(new FormData(form));
+  // Campos usados no caminho da URL saem do corpo da requisição
+  let url = form.dataset.url.replace(/\{(\w+)\}/g, (_, campo) => {
+    const valor = dados[campo];
+    delete dados[campo];
+    return encodeURIComponent(valor);
+  });
+  numericos.forEach((c) => { if (c in dados) dados[c] = Number(dados[c]); });
+  const opcoes = { method: metodo };
+  if (metodo === 'GET') {
+    const query = new URLSearchParams(dados).toString();
+    if (query) url += '?' + query;
+  } else {
+    opcoes.headers = { 'Content-Type': 'application/json' };
+    opcoes.body = JSON.stringify(dados);
+  }
+  const saida = document.getElementById('saida');
+  saida.textContent = 'Carregando...';
+  try {
+    const r = await fetch(url, opcoes);
+    const texto = await r.text();
+    let corpo = texto;
+    try { corpo = JSON.stringify(JSON.parse(texto), null, 2); } catch {}
+    saida.textContent = `${metodo} ${url}\nHTTP ${r.status}\n\n${corpo}`;
+  } catch (e) {
+    saida.textContent = 'Falha de comunicação: ' + e.message;
+  }
+}));
+</script>
+</body>
+</html>
