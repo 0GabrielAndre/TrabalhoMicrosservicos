@@ -1,0 +1,77 @@
+x-mysql: &mysql
+  image: mysql:8.4
+  restart: unless-stopped
+  # Configuração enxuta para rodar seis bancos na mesma máquina
+  command: ["--performance-schema=OFF", "--innodb-buffer-pool-size=64M"]
+  healthcheck:
+    test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+    interval: 5s
+    timeout: 5s
+    retries: 40
+
+services:
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports: ["${FRONT_PORT:-8080}:80"]
+    depends_on: [alunos-matriculas, funcionarios, pagamentos, treinos, acesso-ocupacao, atividades]
+
+
+
+ 
+
+  pagamentos:
+    build: ./pagamentos
+    restart: unless-stopped
+    environment:
+      PORT: 8000
+      DB_HOST: db-pagamentos
+      DB_NAME: pagamentos
+      DB_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no arquivo .env}
+      ALUNOS_URL: http://alunos-matriculas:8000
+    depends_on:
+      db-pagamentos: { condition: service_healthy }
+
+  db-pagamentos:
+    <<: *mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no arquivo .env}
+      MYSQL_DATABASE: pagamentos
+    volumes:
+      - dados-pagamentos:/var/lib/mysql
+      - ./db/pagamentos.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  treinos:
+    build: ./treinos
+    restart: unless-stopped
+    environment:
+      PORT: 8000
+      DB_HOST: db-treinos
+      DB_NAME: treinos
+      DB_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no arquivo .env}
+      ALUNOS_URL: http://alunos-matriculas:8000
+      FUNCIONARIOS_URL: http://funcionarios:8000
+    depends_on:
+      db-treinos: { condition: service_healthy }
+
+  db-treinos:
+    <<: *mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no arquivo .env}
+      MYSQL_DATABASE: treinos
+    volumes:
+      - dados-treinos:/var/lib/mysql
+      - ./db/treinos.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+
+
+
+
+  
+
+ 
+
+volumes:
+  dados-pagamentos:
+  dados-treinos:
+ 
